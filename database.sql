@@ -1,0 +1,17 @@
+-- database.sql
+CREATE DATABASE IF NOT EXISTS jjt_db CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE jjt_db;
+CREATE TABLE IF NOT EXISTS customers (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  phone VARCHAR(50),
+  address VARCHAR(255)
+);
+CREATE TABLE IF NOT EXISTS orders (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  customer_id INT NOT NULL,
+  product VARCHAR(150),
+  quantity INT DEFAULT 1,
+  notes VARCHAR(255),
+  FOREIGN KEY (customer_id) REFERENCES customers(id) ON DELETE CASCADE
+);
